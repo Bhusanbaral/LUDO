@@ -1,0 +1,135 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Fraunces", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-parlor-950: #081c14;
+  --color-parlor-900: #0e2c1f;
+  --color-parlor-800: #143f2d;
+  --color-walnut-900: #2b1a10;
+  --color-walnut-800: #3f2718;
+  --color-walnut-600: #6b442a;
+  --color-ivory-50: #fdfaf3;
+  --color-ivory-100: #f7f0e0;
+  --color-ivory-200: #ebe0c6;
+  --color-ivory-300: #d9c8a4;
+  --color-brass-400: #e0b85c;
+  --color-brass-500: #c89b3c;
+  --color-brass-600: #9f7520;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    min-height: 100%;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    background-color: #0e2c1f;
+    color: #fdfaf3;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: hidden;
+  }
+
+  h1,
+  h2,
+  .font-display {
+    font-family: var(--font-display);
+  }
+}
+
+.parlor-table-bg {
+  background-color: #0e2c1f;
+  background-image:
+    radial-gradient(ellipse at 50% 35%, rgba(22, 82, 56, 0.32) 0%, rgba(7, 25, 17, 0.78) 100%),
+    url('/src/assets/images/parlor_emerald_table_1798129603688.jpg');
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+}
+
+@keyframes token-pulse {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 0.92;
+  }
+  50% {
+    transform: scale(1.18);
+    opacity: 0.45;
+  }
+}
+
+@keyframes dice-shake {
+  0% {
+    transform: rotate(0deg) scale(1);
+  }
+  20% {
+    transform: rotate(-14deg) scale(1.06);
+  }
+  40% {
+    transform: rotate(12deg) scale(1.08);
+  }
+  60% {
+    transform: rotate(-10deg) scale(1.04);
+  }
+  80% {
+    transform: rotate(8deg) scale(1.02);
+  }
+  100% {
+    transform: rotate(0deg) scale(1);
+  }
+}
+
+@keyframes voice-wave {
+  0%,
+  100% {
+    transform: scaleY(0.35);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+.animate-token-pulse {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: token-pulse 1.1s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+.animate-dice-shake {
+  animation: dice-shake 0.42s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.animate-voice-bar {
+  transform-origin: bottom;
+  animation: voice-wave 0.65s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-token-pulse,
+  .animate-dice-shake,
+  .animate-voice-bar {
+    animation: none !important;
+  }
+}
+
+/* Custom subtle scrollbars for chat/activity panes */
+.parlor-scroll::-webkit-scrollbar {
+  width: 6px;
+}
+.parlor-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+.parlor-scroll::-webkit-scrollbar-thumb {
+  background: rgba(253, 250, 243, 0.18);
+  border-radius: 9999px;
+}
+.parlor-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(253, 250, 243, 0.3);
+}
